@@ -33,8 +33,14 @@ namespace NetworkTray7
             status.Changed += (s, e) => UpdateHeader();
             UpdateLayoutForAdapters();
 
-            // A fresh scan each time the flyout opens; results arrive as notifications.
-            IsVisibleChanged += (s, e) => { if (IsVisible) _wlan.Scan(); };
+            // Each time the flyout opens: back to the top of the list, and a fresh scan
+            // (results arrive as notifications).
+            IsVisibleChanged += (s, e) =>
+            {
+                if (!IsVisible) return;
+                BodyScroller.ScrollToTop();
+                _wlan.Scan();
+            };
         }
 
         /// <summary>

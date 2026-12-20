@@ -181,6 +181,15 @@ namespace NetworkTray7
             _settings.Activate();
         }
 
+        /// <summary>Opens the flyout without a tray click (another launch of the app), or brings it forward.</summary>
+        public void ShowFlyout()
+        {
+            if (_flyout.IsVisible)
+                _flyout.Activate();
+            else
+                _flyout.ShowNearNotificationArea();
+        }
+
         private void OnMouseClick(object sender, Forms.MouseEventArgs e)
         {
             if (e.Button != Forms.MouseButtons.Left) return;

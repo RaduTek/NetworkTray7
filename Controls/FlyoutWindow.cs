@@ -68,6 +68,27 @@ namespace NetworkTray7.Controls
             ShowAt(Forms.Cursor.Position);
         }
 
+        /// <summary>
+        /// Shows the flyout anchored at the notification area of the primary taskbar,
+        /// for when it is opened without a tray click (e.g. by launching the app again).
+        /// Falls back to the bottom-right corner of the primary screen.
+        /// </summary>
+        public void ShowNearNotificationArea()
+        {
+            var anchor = new System.Drawing.Point(
+                Forms.Screen.PrimaryScreen.Bounds.Right - 1, Forms.Screen.PrimaryScreen.Bounds.Bottom - 1);
+
+            IntPtr taskbar = NativeMethods.FindWindowEx(IntPtr.Zero, IntPtr.Zero, "Shell_TrayWnd", null);
+            IntPtr tray = taskbar != IntPtr.Zero
+                ? NativeMethods.FindWindowEx(taskbar, IntPtr.Zero, "TrayNotifyWnd", null)
+                : IntPtr.Zero;
+            NativeMethods.RECT r;
+            if (tray != IntPtr.Zero && NativeMethods.GetWindowRect(tray, out r))
+                anchor = new System.Drawing.Point((r.Left + r.Right) / 2, (r.Top + r.Bottom) / 2);
+
+            ShowAt(anchor);
+        }
+
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);

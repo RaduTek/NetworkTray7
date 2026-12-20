@@ -259,7 +259,8 @@
             so the touched item got selected instead of the list scrolling). With
             panning on, a drag scrolls and a tap still arrives as a click.
         -->
-        <ScrollViewer VerticalScrollBarVisibility="Auto"
+        <ScrollViewer x:Name="BodyScroller"
+                      VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
                       PanningMode="VerticalOnly"
                       ManipulationBoundaryFeedback="OnListBoundaryFeedback"
