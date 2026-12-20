@@ -1,0 +1,29 @@
+<Window x:Class="NetworkTray7.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Network Settings"
+        Width="300"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="True"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    <StackPanel Margin="11">
+        <CheckBox x:Name="StartOnLogonBox"
+                  Content="_Start automatically when I log on" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="OK"
+                    IsDefault="True"
+                    MinWidth="75" MinHeight="23"
+                    Click="OnOkClick" />
+            <Button Content="Cancel"
+                    IsCancel="True"
+                    MinWidth="75" MinHeight="23"
+                    Margin="7,0,0,0"
+                    Click="OnCancelClick" />
+        </StackPanel>
+    </StackPanel>
+</Window>
